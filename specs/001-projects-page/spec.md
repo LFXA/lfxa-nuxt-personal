@@ -96,7 +96,7 @@ A visitor clicks on a project card to see its full details: description, images,
 
 - The site is a personal portfolio belonging to a single owner; there is no authentication or admin interface in scope.
 - Project data is managed statically or via a local data source — no external CMS integration is required for this feature.
-- The Projects link in the site navigation is enabled; the sample projects are to be replaced with real ones before this branch is merged to `main`.
+- The Projects link in the site navigation is enabled.
 - Mobile responsiveness follows the same grid behavior as the existing blog listing page.
 - External links on project detail pages open in a new tab.
 - The number of projects is expected to remain under 50; pagination is out of scope for this initial version.
