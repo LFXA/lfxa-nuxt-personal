@@ -32,7 +32,7 @@ export const projectsData = [
       "Socket.IO",
       "Python",
     ],
-    images: ["1.svg"],
+    images: ["1.jpg", "2.jpg"],
     liveUrl: "https://pkn-social-media.vercel.app",
     githubUrl: "https://github.com/LFXA/pkn-social-media",
   }),
