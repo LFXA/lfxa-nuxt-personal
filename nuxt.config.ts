@@ -79,6 +79,11 @@ export default defineNuxtConfig({
     bundle: {
       optimizeTranslationDirective: false,
     },
+    strategy: "prefix",
+    defaultLocale: "en-US",
+    detectBrowserLanguage: {
+      redirectOn: "no prefix", // send unprefixed URLs to the visitor's language
+    },
     customRoutes: "config", // disable custom route with page components
     pages: {
       about: {
