@@ -19,33 +19,20 @@ const project = (id, { images, category, ...fields }) => {
 };
 
 export const projectsData = [
-  project("lfxa-nuxt-personal", {
+  project("pkn-social-media", {
     category: "web",
-    publishDate: "2023-12-22",
-    technologies: ["Vue.js", "Nuxt", "Pinia", "Tailwind CSS", "Vitest"],
-    images: ["1.jpg", "2.jpg"],
-    liveUrl: "https://lfxa.vercel.app",
-    githubUrl: "https://github.com/LFXA/lfxa-nuxt-personal",
-  }),
-  project("pygame-pacman", {
-    category: "other",
-    publishDate: "2023-01-03",
-    technologies: ["Python", "Pygame"],
-    images: ["1.png", "2.png"],
-    githubUrl: "https://github.com/LFXA/PyGamePacman",
-  }),
-  project("lfxa-site", {
-    category: "web",
-    publishDate: "2021-05-19",
-    technologies: ["Vue.js", "Gridsome", "GraphQL", "Tailwind CSS", "Sass"],
+    publishDate: "2025-07-14",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Socket.IO",
+      "Python",
+    ],
     images: ["1.svg"],
-    githubUrl: "https://github.com/LFXA/LFXA-Site",
-  }),
-  project("vuttr-api", {
-    category: "oss",
-    publishDate: "2019-03-11",
-    technologies: ["Node.js", "Express", "MongoDB", "JWT"],
-    images: ["1.svg"],
-    githubUrl: "https://github.com/LFXA/VUTTRAPI",
+    githubUrl: "https://github.com/LFXA/pkn-social-media",
   }),
 ];
