@@ -33,6 +33,7 @@ export const projectsData = [
       "Python",
     ],
     images: ["1.svg"],
+    liveUrl: "https://pkn-social-media.vercel.app",
     githubUrl: "https://github.com/LFXA/pkn-social-media",
   }),
 ];
