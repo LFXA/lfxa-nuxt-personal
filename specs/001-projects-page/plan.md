@@ -66,7 +66,7 @@ components/projects/
 ├── ProjectCard.vue      ← NEW: extracted card component (thumbnail, title, category)
 ├── ProjectsGrid.vue     ← UPDATE: use ProjectCard, add IntersectionObserver, reset on filter
 ├── ProjectsFilter.vue   ← UPDATE: accept dynamic categories via props, emit v-model
-└── ProjectRelatedProjects.vue  ← NO CHANGE
+└── ProjectRelatedProjects.vue  ← UPDATE: real related projects instead of hardcoded ones
 
 i18n/
 └── projects.js          ← NEW: projectsPagePTBR + projectsPageENUS exports
@@ -86,7 +86,7 @@ tests/
 **Goal**: All project data accessible through the store before touching any UI.
 
 1. Create `store/projectsData.js` with at least 2 sample projects using the data model from `data-model.md`. Each project must have both locale keys in i18n, a thumbnail, at least 1 gallery image, and at least one external link.
-2. Create `i18n/projects.js` with `projectsPagePTBR` and `projectsPageENUS`. Include: `heading`, `searchPlaceholder`, `allFilter`, `noResults`, `liveDemo`, `sourceCode`, all `categories.*` keys, and `items.<slug>.*` keys for the sample projects.
+2. Create `i18n/projects.js` with `projectsPagePTBR` and `projectsPageENUS`. Include: `heading`, `filterLabel`, `allFilter`, `noResults`, `liveDemo`, `sourceCode`, all `categories.*` keys, and `items.<slug>.*` keys for the sample projects.
 3. Register `projects.js` translations in `i18n.config.ts` (add to both locale message objects).
 4. Create `store/projects.js` (Pinia store) with:
    - State: `projects` (from projectsData), `currentPage: 1`, `pageSize: 6`, `selectedCategory: null`
@@ -122,7 +122,7 @@ tests/
     - Add `<div ref="trigger" id="infinite-trigger">` sentinel after the card grid
     - In `onMounted`: set up `IntersectionObserver` on sentinel; call `store.loadMore()` on intersection when `hasMore`; disconnect observer when `!hasMore`
     - Pass `categories` to `ProjectsFilter`; on filter change call `store.setCategory()`
-    - Show loading skeleton (existing `SkeletonLoader`) while `pending` is true
+    - No loading skeleton: data is static and server-rendered
     - Show `noResults` i18n message when `paginatedProjects.length === 0`
 12. Update `pages/projects/index.vue` to ensure it simply mounts `ProjectsGrid` (no local state needed).
 

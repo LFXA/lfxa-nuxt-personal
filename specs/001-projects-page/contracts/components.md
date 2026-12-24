@@ -18,7 +18,7 @@ None.
 ### Behaviour
 - On mount: initialises `IntersectionObserver` targeting the sentinel `div#infinite-trigger`
 - Observer fires `loadMore()` when sentinel is visible and `hasMore` is `true`
-- Observer disconnects when `hasMore` becomes `false`
+- Sentinel is removed when `hasMore` becomes `false`; the observer re-observes after each batch
 - Resetting the category filter resets pagination to page 1
 - Must handle SSR: observer setup wrapped in `onMounted`
 
@@ -39,9 +39,8 @@ None.
 None — uses `NuxtLink` internally for navigation.
 
 ### Behaviour
-- Renders thumbnail, translated title, translated category label
-- Entire card is a `NuxtLink` to `/projects/<id>`
-- Shows skeleton state when `project` is undefined (handled by parent)
+- Renders thumbnail, translated title, translated category label, publish date
+- Entire card is a `NuxtLink` to the localized `projects-id` route
 - Must support both light and dark themes
 
 ---
@@ -81,7 +80,7 @@ None — uses `NuxtLink` internally for navigation.
 
 ### Data requirements (from store)
 - `getProjectById(id)` — returns full Project object or `undefined`
-- If `undefined`: renders "not found" state, no navigation error
+- If `undefined`: renders "not found" state with HTTP status 404
 
 ### Rendered sections
 1. Title + publish date + category tag
@@ -90,7 +89,8 @@ None — uses `NuxtLink` internally for navigation.
 4. Objectives (translated)
 5. Technologies list (raw strings, comma-separated)
 6. External links: "Live Demo" button (if `liveUrl`), "Source Code" button (if `githubUrl`)
-7. Related projects (existing `ProjectRelatedProjects` component)
+7. Client (if `clientKey`)
+8. Related projects (`ProjectRelatedProjects`, fed by `getRelatedProjects(id)`: same category first)
 
 ### Behaviour
 - All translated strings via `$t(project.titleKey)` etc.

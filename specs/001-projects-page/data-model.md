@@ -16,6 +16,7 @@ Represents a single portfolio item stored statically in `store/projectsData.js`.
 | `titleKey` | `string` | Yes | i18n key → `"projects.items.<id>.title"` |
 | `descriptionKey` | `string` | Yes | i18n key → `"projects.items.<id>.description"` |
 | `objectivesKey` | `string` | Yes | i18n key → `"projects.items.<id>.objectives"` |
+| `clientKey` | `string \| null` | No | i18n key → `"projects.items.<id>.client"`. `null` hides the client section. |
 | `category` | `string` | Yes | i18n key → `"projects.categories.<name>"` (e.g., `"projects.categories.web"`) |
 | `publishDate` | `string` | Yes | ISO date string `"YYYY-MM-DD"` |
 | `img` | `string` | Yes | Thumbnail path, e.g., `"/images/projects/<id>/thumbnail.jpg"` |
@@ -67,7 +68,7 @@ Tracks which slice of the project list is currently visible.
 ```
 projects
 ├── heading           → Page title ("My Projects" / "Meus Projetos")
-├── searchPlaceholder → Search input placeholder
+├── filterLabel       → Accessible label of the category filter
 ├── allFilter         → "All Projects" / "Todos os Projetos"
 ├── noResults         → Empty state message
 ├── liveDemo          → Link button label ("Live Demo" / "Demo ao vivo")

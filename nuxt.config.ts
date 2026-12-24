@@ -87,6 +87,9 @@ export default defineNuxtConfig({
       projects: {
         "pt-BR": "/projetos",
       },
+      "projects-id": {
+        "pt-BR": "/projetos/[id]",
+      },
       blog: {
         "pt-BR": "/blog",
       },

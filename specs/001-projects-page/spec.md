@@ -49,7 +49,7 @@ A visitor clicks on a project card to see its full details: description, images,
 
 **Acceptance Scenarios**:
 
-1. **Given** a visitor clicks on a project card, **When** they arrive at the project detail page, **Then** they see the project title, publish date, category, a gallery of images, objectives, technologies, and social sharing links.
+1. **Given** a visitor clicks on a project card, **When** they arrive at the project detail page, **Then** they see the project title, publish date, category, a gallery of images, objectives, technologies, and live demo / source code links.
 2. **Given** a visitor is on a project detail page, **When** they scroll to the bottom, **Then** related projects are shown to encourage further exploration.
 3. **Given** a visitor navigates directly to a project URL that does not exist, **When** the page loads, **Then** a clear "not found" message is displayed.
 
@@ -69,16 +69,16 @@ A visitor clicks on a project card to see its full details: description, images,
 - **FR-002**: Each project card MUST show at minimum: title, publish date, category tag, and a thumbnail image.
 - **FR-003**: The page MUST provide a way to filter projects by category tag.
 - **FR-004**: Selecting a filter MUST update the displayed projects without requiring a full page reload.
-- **FR-005**: The page MUST show a loading state while project data is being fetched.
+- **FR-005**: The page MUST show a loading state while project data is being fetched. *(Not applicable while data is static: the server renders the cards.)*
 - **FR-006**: The page MUST display a friendly empty state when no projects are available.
 - **FR-007**: Each project card MUST be clickable and navigate to a dedicated project detail page.
-- **FR-008**: The project detail page MUST display the full project content: title, date, tag, image gallery, client information, objectives, technologies used, and social sharing links.
+- **FR-008**: The project detail page MUST display the full project content: title, date, tag, image gallery, client information (when the project has it), objectives, technologies used, and live demo / source code links.
 - **FR-009**: The project detail page MUST show related projects at the bottom.
 - **FR-010**: The project detail page MUST handle missing or invalid project IDs gracefully with a clear message.
 
 ### Key Entities
 
-- **Project**: Represents a single portfolio item. Key attributes: title, publish date, category tag, thumbnail image(s), client info, objectives, technology list, social sharing links, detailed description.
+- **Project**: Represents a single portfolio item. Key attributes: title, publish date, category tag, thumbnail image(s), client info, objectives, technology list, live demo and source code links, detailed description.
 - **Category Tag**: A label used to group and filter projects (e.g., "Web App", "Mobile", "Open Source").
 - **Project Image**: One or more visual assets associated with a project, displayed in a gallery.
 
@@ -96,7 +96,7 @@ A visitor clicks on a project card to see its full details: description, images,
 
 - The site is a personal portfolio belonging to a single owner; there is no authentication or admin interface in scope.
 - Project data is managed statically or via a local data source — no external CMS integration is required for this feature.
-- The existing site navigation already links to the Projects page; adding a new nav entry is out of scope.
+- The Projects link in the site navigation is commented out; it is to be enabled once the sample projects are replaced with real ones.
 - Mobile responsiveness follows the same grid behavior as the existing blog listing page.
-- Social sharing links on project detail pages open in a new tab.
+- External links on project detail pages open in a new tab.
 - The number of projects is expected to remain under 50; pagination is out of scope for this initial version.
