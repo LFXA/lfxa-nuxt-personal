@@ -3,17 +3,21 @@ name: Deploy to Vercel
 env:
   VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
   VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+  # Only main deploys to production; every other branch gets a preview.
+  VERCEL_ENVIRONMENT: ${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
 
 on:
   push:
     branches:
-      - main
+      - '**'
+      # Dependabot runs can't read the Vercel secrets.
+      - '!dependabot/**'
 
 permissions:
   contents: read
 
 jobs:
-  deploy-Production:
+  deploy:
     runs-on: ubuntu-latest
 
     steps:
@@ -35,10 +39,18 @@ jobs:
         run: npm install --global vercel@latest
 
       - name: Pull Vercel Environment Information
-        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel pull --yes --environment=$VERCEL_ENVIRONMENT --token=${{ secrets.VERCEL_TOKEN }}
       
       - name: Build Project Artifacts
         run: vercel build --token=${{ secrets.VERCEL_TOKEN }}
      
-      - name: Deploy Project Artifacts to Vercel
+      - name: Deploy to production
+        if: github.ref == 'refs/heads/main'
         run: vercel deploy --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy preview
+        if: github.ref != 'refs/heads/main'
+        run: |
+          url=$(vercel deploy --token=${{ secrets.VERCEL_TOKEN }})
+          echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"
+          echo "$url"
