@@ -3,6 +3,7 @@ import { skillsPTBR, skillsENUS } from "../i18n/skills";
 import { aboutPagePTBR, aboutPageENUS } from "../i18n/about";
 import { homePagePTBR, homePageENUS } from "../i18n/home";
 import { blogPagePTBR, blogPageENUS } from "../i18n/blog";
+import { projectsPagePTBR, projectsPageENUS } from "../i18n/projects";
 import { graphPTBR, graphENUS } from "../i18n/graph";
 
 export const messages = {
@@ -14,6 +15,7 @@ export const messages = {
     about: aboutPageENUS,
     home: homePageENUS,
     blog: blogPageENUS,
+    projects: projectsPageENUS,
     paginationNext: "Next",
     paginationPrev: "Previous",
     paginationOf: "of",
@@ -32,6 +34,7 @@ export const messages = {
     about: aboutPagePTBR,
     home: homePagePTBR,
     blog: blogPagePTBR,
+    projects: projectsPagePTBR,
     paginationNext: "Próximo",
     paginationPrev: "Anterior",
     paginationOf: "de",
