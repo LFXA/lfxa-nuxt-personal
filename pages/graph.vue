@@ -7,8 +7,11 @@
   <script setup>
   import { useBlogStore } from '~/store/blog';
   import { useVisConfigStore } from '~/store/visConfig';
+  import { useProjectsStore } from '~/store/projects';
 
   const store = useBlogStore();
+  const projectsStore = useProjectsStore();
+  const localePath = useLocalePath();
   const { t, locale } = useI18n();
   const visConfig = useVisConfigStore();
 
@@ -40,7 +43,12 @@ const createGraphData = async () => {
     { from: 4, to: 5 },
     { from: 1, to: 5 },
     { from: 2, to: 5 },
+    { from: 4, to: 'projects' },
   ]);
+
+    const projectGraph = useProjectGraph(projectsStore.projects, { t, localePath });
+    nodes.add(projectGraph.nodes);
+    edges.add(projectGraph.edges);
 
     if(store.postsView === undefined || store.postsView.length == 0){
       await store.fetchPosts();
@@ -83,6 +91,9 @@ if (!existingNode) {
   };
   nodes.add(existingNode);
   nodeId++;
+} else if (existingNode.type === 'technology') {
+  // A post uses this technology as a tag, so the node can open the blog
+  nodes.update({ id: existingNode.id, type: 'tag' });
 }
       // Check if edge already exists between fixedTagNode and this tag node
       const edgeExists = edges.get({

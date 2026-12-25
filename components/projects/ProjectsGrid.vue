@@ -7,6 +7,11 @@ const store = useProjectsStore();
 const { projects, paginatedProjects, hasMore, categories, selectedCategory } =
   storeToRefs(store);
 
+// Links such as /projects?category=web open the list already filtered
+const linkedCategory = `projects.categories.${useRoute().query.category}`;
+if (categories.value.includes(linkedCategory))
+  store.setCategory(linkedCategory);
+
 const sentinel = ref(null);
 let observer;
 

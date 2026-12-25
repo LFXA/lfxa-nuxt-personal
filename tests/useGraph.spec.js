@@ -46,6 +46,13 @@ describe("double-clicking a graph node", () => {
       "pt-BR",
       "/pt-BR/blog?tag=frontend",
     ],
+    [
+      "a project node",
+      { type: "page", path: "/pt-BR/projetos/one" },
+      "pt-BR",
+      "/pt-BR/projetos/one",
+    ],
+    ["a technology no post uses", { type: "technology" }, "pt-BR", undefined],
     ["the blog node", { type: "blog" }, "pt-BR", "/pt-BR/blog"],
   ])("opens the right page for %s", (_, node, language, path) => {
     expect(openedBy(node, language)).toBe(path);

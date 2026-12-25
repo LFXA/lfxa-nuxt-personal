@@ -117,6 +117,8 @@ export const useGraph = (networkContainer, visConfig) => {
           }
         } else if (node.type === 'blog') {
           link = `${origin}/${locale.value}/blog`;
+        } else if (node.path) {
+          link = `${origin}${node.path}`;
         }
 
         if (link) {
