@@ -22,7 +22,7 @@ export const projectsPagePTBR = {
   },
   items: {
     "pkn-social-media": {
-      title: "PKN Social Media",
+      title: "UnityDex",
       description:
         "Uma rede social em que os usuários são Pokémon. Cada perfil mostra tipos, atributos, descrição e a cadeia de evolução; os canais são as regiões, e quem segue quem depende do tipo e da geração de cada um.\n\nO projeto parte do Orca, uma plataforma de comunidade de código aberto. Sobre essa base, criei os perfis de Pokémon e os scripts em Python que preenchem a rede com dados da PokéAPI, atualizei o front-end e a API para versões recentes das bibliotecas e configurei o deploy automático.",
       objectives:
@@ -55,7 +55,7 @@ export const projectsPageENUS = {
   },
   items: {
     "pkn-social-media": {
-      title: "PKN Social Media",
+      title: "UnityDex",
       description:
         "A social network where the users are Pokémon. Each profile shows types, stats, a description and the evolution chain; the channels are the regions, and who follows whom depends on each one's type and generation.\n\nThe project builds on Orca, an open-source community platform. On top of it, I created the Pokémon profiles and the Python scripts that fill the network with PokéAPI data, updated the front end and the API to recent library versions, and set up automatic deployment.",
       objectives:
