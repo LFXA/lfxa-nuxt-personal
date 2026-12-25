@@ -31,6 +31,7 @@ export const projectsData = [
       "MongoDB",
       "Python",
     ],
+    topics: ["programming", "frontend"],
     images: ["1.jpg", "2.jpg", "3.jpg"],
     liveUrl: "https://pkn-social-media.vercel.app",
     githubUrl: "https://github.com/LFXA/pkn-social-media",

@@ -2,7 +2,11 @@
 // Projects -> category -> project -> technology.
 // `path` is the page a node opens. Technologies have none, but share the
 // dev.to tag format ("Next.js" -> "nextjs") so a post tag can reuse the node.
-export const useProjectGraph = (projects, { t, localePath }) => {
+// A project's `topics` ("programming") connect it to the graph's `topicNodes`.
+export const useProjectGraph = (
+  projects,
+  { t, localePath, topicNodes = [] },
+) => {
   const nodes = new Map();
   const edges = new Map();
 
@@ -45,6 +49,11 @@ export const useProjectGraph = (projects, { t, localePath }) => {
     } else {
       addEdge("projects", projectId);
     }
+
+    project.topics?.forEach((topic) => {
+      const node = topicNodes.find((n) => (n.tagEn ?? n.tag) === topic);
+      if (node) addEdge(node.id, projectId);
+    });
 
     project.technologies?.forEach((name) => {
       const technologyId = `technology:${name}`;

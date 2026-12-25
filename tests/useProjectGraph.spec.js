@@ -53,6 +53,28 @@ describe("useProjectGraph", () => {
     expect(node("technology:Next.js").path).toBeUndefined();
   });
 
+  it("connects a project to its topics, skipping unknown ones", () => {
+    const topicNodes = [
+      { id: 1, tagPt: "programacao", tagEn: "programming" },
+      { id: 2, tag: "frontend" },
+      { id: 3, tagPt: "pessoal", tagEn: "personal" },
+    ];
+    const graph = useProjectGraph(
+      [
+        {
+          ...project("one"),
+          topics: ["programming", "frontend", "unknown"],
+        },
+      ],
+      { t: (k) => k, localePath, topicNodes },
+    );
+    expect(graph.edges.map((e) => e.id)).toEqual([
+      "projects>project:one",
+      "1>project:one",
+      "2>project:one",
+    ]);
+  });
+
   it("links a project without a category straight to the page", () => {
     expect(build([project("solo")]).edges.map((e) => e.id)).toEqual([
       "projects>project:solo",

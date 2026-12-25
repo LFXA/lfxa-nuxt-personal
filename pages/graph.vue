@@ -46,7 +46,7 @@ const createGraphData = async () => {
     { from: 4, to: 'projects' },
   ]);
 
-    const projectGraph = useProjectGraph(projectsStore.projects, { t, localePath });
+    const projectGraph = useProjectGraph(projectsStore.projects, { t, localePath, topicNodes: fixedNodes });
     nodes.add(projectGraph.nodes);
     edges.add(projectGraph.edges);
 

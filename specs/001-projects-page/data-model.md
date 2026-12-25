@@ -22,6 +22,7 @@ Represents a single portfolio item stored statically in `store/projectsData.js`.
 | `img` | `string` | Yes | Thumbnail path, e.g., `"/images/projects/<id>/thumbnail.jpg"` |
 | `images` | `string[]` | Yes | Gallery image paths (min 1, max 3). Same `/public` base. |
 | `technologies` | `string[]` | Yes | Raw technology names (not i18n keys), e.g., `["Vue.js", "Nuxt"]` |
+| `topics` | `string[]` | No | Graph topics the project connects to: `programming`, `frontend`, `personal`, `ai` |
 | `liveUrl` | `string \| null` | No | External live demo URL. `null` if not deployed. |
 | `githubUrl` | `string \| null` | No | GitHub repository URL. `null` if private/not open source. |
 
