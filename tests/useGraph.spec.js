@@ -11,6 +11,12 @@ vi.mock("vis-network/standalone", () => ({
       [items].flat().forEach((item) => this.items.set(item.id, item));
     }
 
+    update() {}
+
+    map(callback) {
+      return [...this.items.values()].map(callback);
+    }
+
     get(id) {
       return this.items.get(id);
     }
@@ -24,7 +30,11 @@ vi.mock("vis-network/standalone", () => ({
 
 const openedBy = (node, language) => {
   const open = vi.spyOn(window, "open").mockImplementation(() => null);
-  const graph = useGraph(ref({}), { getThemeColors: () => ({}) });
+  const graph = useGraph(ref({}), {
+    getNodeColor: () => ({}),
+    getNodeFont: () => ({}),
+    getEdgeColor: () => ({}),
+  });
   graph.nodes.add({ id: 1, ...node });
   graph.createGraph({}, {});
   graph.manageHighlight(ref(language));
