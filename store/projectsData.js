@@ -29,7 +29,6 @@ export const projectsData = [
       "Node.js",
       "Express",
       "MongoDB",
-      "Socket.IO",
       "Python",
     ],
     images: ["1.jpg", "2.jpg"],
