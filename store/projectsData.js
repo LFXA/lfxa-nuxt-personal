@@ -19,7 +19,7 @@ const project = (id, { images, category, ...fields }) => {
 };
 
 export const projectsData = [
-  project("pkn-social-media", {
+  project("unity-dex", {
     category: "web",
     publishDate: "2025-07-14",
     technologies: [
