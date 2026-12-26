@@ -33,7 +33,7 @@ export const projectsData = [
     ],
     topics: ["programming", "frontend"],
     images: ["1.jpg", "2.jpg", "3.jpg"],
-    liveUrl: "https://pkn-social-media.vercel.app",
+    liveUrl: "https://unity-dex.vercel.app",
     githubUrl: "https://github.com/LFXA/pkn-social-media",
   }),
 ];
