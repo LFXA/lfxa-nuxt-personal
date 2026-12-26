@@ -1,40 +1,24 @@
-<script>
-export default {
-  props: {
-    select: {
-      type: String,
-      default: "projects",
-    },
-    selectOptions: {
-      type: Array,
-      default: () => [
-        "Web Application",
-        "Mobile Application",
-        "UI/UX Design",
-        "Branding & Anim",
-      ],
-    },
-  },
-};
+<script setup>
+defineProps({
+  categories: { type: Array, required: true },
+  modelValue: { type: String, default: null },
+});
+
+const emit = defineEmits(["update:modelValue"]);
 </script>
 
 <template>
   <select
-    :id="select"
-    :name="select"
-    class="font-general-medium px-4 py-2 border-1 border-gray-200 dark:border-secondary-dark rounded-lg text-sm sm:text-md bg-secondary-light dark:bg-ternary-dark text-primary-dark dark:text-ternary-light"
-    @change="$emit('change', $event.target.value)"
+    id="projects-filter"
+    name="projects-filter"
+    :value="modelValue ?? ''"
+    :aria-label="$t('projects.filterLabel')"
+    class="font-general-medium px-4 py-2 border border-gray-200 dark:border-secondary-dark rounded-lg text-sm sm:text-md bg-secondary-light dark:bg-ternary-dark text-primary-dark dark:text-ternary-light"
+    @change="emit('update:modelValue', $event.target.value || null)"
   >
-    <option value class="text-sm sm:text-md">All Projects</option>
-    <option
-      v-for="option in selectOptions"
-      :key="option"
-      :value="option"
-      class="sm:text-md"
-    >
-      {{ option }}
+    <option value="">{{ $t("projects.allFilter") }}</option>
+    <option v-for="category in categories" :key="category" :value="category">
+      {{ $t(category) }}
     </option>
   </select>
 </template>
-
-<style scoped></style>
